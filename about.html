@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My website | About Me</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="imagePopup" class="image-popup">
+        <div class="popup-content">
+            <span class="popup-close" onclick="closePopup()">&times;</span>
+            <img id="popupImage" class="popup-image" src="" alt="Enlarged view">
+            <div id="imageTitle" class="image-title"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-crown logo-icon"></i>
+                Mywebsite
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html" class="active"><i class="fas fa-user"></i> About Me</a></li>
+                <li><a href="favorites.html"><i class="fas fa-star"></i> Favorites</a></li>
+                <li><a href="hobbies.html"><i class="fas fa-camera"></i> Hobbies</a></li>
+                <li><a href="feedback.html"><i class="fas fa-comment"></i> Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="section-card">
+            <h1 class="section-title">About Me</h1>
+            
+            <div class="profile-section">
+                <img src="https://i.pinimg.com/736x/b8/ff/71/b8ff714719425b8f3fe4a37a812bc927.jpg"
+                     alt="Profile Picture of Bemnet" 
+                     class="profile-img"
+                     onclick="showImage(this.src, 'Bemnet - Web Developer')">
+                
+                <div class="about-text">
+                    <h2>Bemnet</h2>
+                    <p>Hello! I'm a web developer who loves creating digital experiences that are both beautiful and easy to use. I got into tech through computer science, but I've always been drawn to creative work too. For me, the best part is finding that sweet spot where great design meets solid code.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-card">
+            <h2 class="section-title">Education Background</h2>
+            <ul class="education-list">
+                <li><i class="fas fa-graduation-cap"></i> <strong>Currently, I'm a 3rd-year Computer Science student at</strong> St. Mary's University.</li>
+                <li><i class="fas fa-school"></i> <strong>High School Diploma</strong> - Omega High School (2004-2014)</li>
+            </ul>
+        </div>
+        
+        <div class="section-card">
+            <h2 class="section-title">My Goals & Aspirations</h2>
+            <div style="margin: 1.5rem 0;">
+                <div class="goal-item" style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                    <i class="fas fa-bullseye"></i>
+                    <div>
+                        <h3>Short-term Goals</h3>
+                        <p>Master React.js and Node.js, contribute to open-source projects, and build a portfolio of diverse web applications.</p>
+                    </div>
+                </div>
+                
+                <div class="goal-item" style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                    <i class="fas fa-rocket"></i>
+                    <div>
+                        <h3>Long-term Aspirations</h3>
+                        <p>Start my own digital agency, mentor aspiring developers, and create tech solutions that positively impact communities.</p>
+                    </div>
+                </div>
+                
+                <div class="goal-item" style="display: flex; align-items: flex-start;">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <h3>Personal Mission</h3>
+                        <p>To use my skills to create technology that is not only functional but also beautiful, accessible, and enjoyable for everyone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2024 bemnetaregahgen. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+    <script>
+        function showImage(imageSrc, title) {
+            const popup = document.getElementById('imagePopup');
+            const popupImage = document.getElementById('popupImage');
+            const imageTitle = document.getElementById('imageTitle');
+            
+            popupImage.src = imageSrc;
+            imageTitle.textContent = title;
+            popup.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closePopup() {
+            const popup = document.getElementById('imagePopup');
+            popup.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        document.getElementById('imagePopup').addEventListener('click', function(e) {
+            if (e.target === this) closePopup();
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closePopup();
+        });
+        
+        document.querySelector('.profile-img').addEventListener('click', function() {
+            showImage(this.src, this.alt || 'Bemnet - Web Developer');
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.section-card, .education-list li');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            const yearElement = document.querySelector('.footer p');
+            if (yearElement && yearElement.textContent.includes('2024')) {
+                yearElement.textContent = yearElement.textContent.replace('2024', new Date().getFullYear());
+            }
+        });
+    </script>
+</body>
+</html>

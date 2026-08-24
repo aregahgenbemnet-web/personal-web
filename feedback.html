@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My website | Feedback</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-crown logo-icon"></i>
+                My website
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i> About Me</a></li>
+                <li><a href="favorites.html"><i class="fas fa-star"></i> Favorites</a></li>
+                <li><a href="hobbies.html"><i class="fas fa-camera"></i> Hobbies</a></li>
+                <li><a href="feedback.html" class="active"><i class="fas fa-comment"></i> Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="section-card">
+            <h1 class="section-title">Share Your Feedback</h1>
+        </div>
+        
+        <div class="section-card">
+            <h2 class="section-title">Send Me a Message</h2>
+            
+            <div class="form-note">
+                <p><i class="fas fa-info-circle"></i> All fields marked with <span class="required">*</span> are required. I typically respond within 24-48 hours.</p>
+            </div>
+            
+            <form class="feedback-form" id="feedbackForm">
+                <div class="form-group">
+                    <label for="name">Your Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com" value="aregahgenbemnet@gmail.com">
+                    <small>This email will be used to respond to your feedback</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Feedback Category</label>
+                    <select id="category" name="category">
+                        <option value="">Select a category</option>
+                        <option value="website">Website Feedback</option>
+                        <option value="design">Design Suggestions</option>
+                        <option value="content">Content Feedback</option>
+                        <option value="collaboration">Collaboration Idea</option>
+                        <option value="question">Question</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message <span class="required">*</span></label>
+                    <textarea id="message" name="message" rows="6" required placeholder="Please share your thoughts, suggestions, or questions..."></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span> / 1000 characters
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" id="newsletter" name="newsletter" style="margin-right: 10px;">
+                        I'd like to receive occasional updates about new projects and content (optional)
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Feedback
+                </button>
+            </form>
+            
+            <div id="thankYouMessage" class="thank-you-message">
+                <div class="thank-you-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Thank You for Your Feedback!</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 1rem;">Your message has been received. I appreciate you taking the time to share your thoughts with me.</p>
+                <p style="font-size: 1.1rem;">I'll review your feedback and respond as soon as possible.</p>
+                <a href="index.html" class="submit-btn" style="margin-top: 1.5rem;">Back to Home</a>
+            </div>
+        </div>
+        
+        <div class="section-card">
+            <h2 class="section-title">Other Ways to Connect</h2>
+            
+            <div class="connect-grid">
+                <div class="connect-card">
+                    <div class="connect-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Me Directly</h3>
+                    <p>For direct inquiries or longer conversations</p>
+                    <a href="mailto:aregahgenbemnet@gmail.com" class="email-link">
+                        aregahgenbemnet@gmail.com
+                    </a>
+                </div>
+                
+                <div class="connect-card">
+                    <div class="connect-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>See my photography and daily adventures</p>
+                    <a href="#">b_e_m_n_iii</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2024 aregahgenbemnet. All rights reserved.</p>
+        <div class="social-links">
+            <a href="mailto:aregahgenbemnet@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

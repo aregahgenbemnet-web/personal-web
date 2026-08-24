@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My website | Favorites</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="imagePopup" class="image-popup">
+        <div class="popup-content">
+            <span class="popup-close" onclick="closePopup()">&times;</span>
+            <img id="popupImage" class="popup-image" src="" alt="Enlarged view">
+            <div id="imageTitle" class="image-title"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heart logo-icon"></i>
+                My Favorites
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i> About Me</a></li>
+                <li><a href="favorites.html" class="active"><i class="fas fa-star"></i> Favorites</a></li>
+                <li><a href="hobbies.html"><i class="fas fa-camera"></i> Hobbies</a></li>
+                <li><a href="feedback.html"><i class="fas fa-comment"></i> Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="section-card">
+            <h1 class="section-title">My Favorite Things</h1>
+            <p style="margin-bottom: 20px; font-size: 1.2rem; color: #5a4d3d;">
+                These are the things that inspire me, entertain me, and bring joy to my life. From movies to music to food, here's a glimpse into what I love.
+            </p>
+        </div>
+        
+        <div class="favorites-grid">
+            <!-- MOVIES & TV SHOWS -->
+            <div class="favorite-category" id="movies-category">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-film"></i></div>
+                    <h3>Movies & TV Shows</h3>
+                </div>
+                
+                <div class="video-container" id="video-sinners">
+                    <video class="video-player" poster="https://i.pinimg.com/736x/93/b2/ec/93b2ec2431ea0ae34a2dbafc81a1d72e.jpg">
+                        <source src="videos/SINNERS.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls">
+                        <div class="video-title">SINNERS - Trailer</div>
+                        <button class="video-btn" onclick="playVideo('video-sinners')">▶️ Play</button>
+                    </div>
+                </div>
+                
+                <div class="video-container" id="video-stranger">
+                    <video class="video-player" poster="https://i.pinimg.com/736x/2f/e6/5f/2fe65f2caf7e0e88d5128f0dc75051bf.jpg">
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls">
+                        <div class="video-title">Stranger Things - Scene</div>
+                        <button class="video-btn" onclick="playVideo('video-stranger')">▶️ Play</button>
+                    </div>
+                </div>
+                
+                <div class="video-container" id="video-rebel">
+                    <video class="video-player" poster="https://i.pinimg.com/1200x/9a/54/a9/9a54a99bcacc20183b0f89a9738c7e06.jpg">
+                        <source src="videos/Rebel Ridge.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls">
+                        <div class="video-title">Rebel Ridge - Trailer</div>
+                        <button class="video-btn" onclick="playVideo('video-rebel')">▶️ Play</button>
+                    </div>
+                </div>
+                
+                <div class="video-container" id="video-trigger">
+                    <video class="video-player" poster="https://i.pinimg.com/1200x/db/6b/80/db6b802820e732e1961acea374f6c963.jpg">
+                        <source src="videos/Trigger.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-controls">
+                        <div class="video-title">Trigger - Action Scene</div>
+                        <button class="video-btn" onclick="playVideo('video-trigger')">▶️ Play</button>
+                    </div>
+                </div>
+                
+                <ul class="favorite-list">
+                    <li class="favorite-item-with-image" onclick="showVideo('sinners')" data-video="sinners">
+                        <img src="https://i.pinimg.com/736x/93/b2/ec/93b2ec2431ea0ae34a2dbafc81a1d72e.jpg"
+                             alt="Vampire movie" class="favorite-item-image">
+                        <span>SINNERS</span> (Southern Gothic vampire horror)
+                        <div class="play-indicator">▶️</div>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showVideo('stranger')" data-video="stranger">
+                        <img src="https://i.pinimg.com/736x/2f/e6/5f/2fe65f2caf7e0e88d5128f0dc75051bf.jpg"
+                             alt="Stranger Things" class="favorite-item-image">
+                        <span>Stranger Things</span> (Nostalgic thriller)
+                        <div class="play-indicator">▶️</div>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showVideo('rebel')" data-video="rebel">
+                        <img src="https://i.pinimg.com/1200x/9a/54/a9/9a54a99bcacc20183b0f89a9738c7e06.jpg"
+                             alt="Rebel Ridge" class="favorite-item-image">
+                        <span>Rebel Ridge</span> (intense action thriller)
+                        <div class="play-indicator">▶️</div>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showVideo('trigger')" data-video="trigger">
+                        <img src="https://i.pinimg.com/1200x/db/6b/80/db6b802820e732e1961acea374f6c963.jpg"
+                             alt="Trigger" class="favorite-item-image">
+                        <span>Trigger</span> (Action, Thriller, Crime, Drama)
+                        <div class="play-indicator">▶️</div>
+                    </li>
+                </ul>
+                
+                <div class="favorite-item-highlight">
+                    <h4>All-time Favorite: Trigger</h4>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>Strong Performances the lead actors. The film's subject matter is rooted in crime. It explores systemic corruption, high-profile murders, police investigations, and the underworld.</p>
+                </div>
+            </div>
+            
+            <!-- MUSIC & ARTISTS -->
+            <div class="favorite-category" id="music-category">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-music"></i></div>
+                    <h3>Music & Artists</h3>
+                </div>
+                
+                <div class="audio-container" id="audio-zemarit">
+                    <div class="audio-info">
+                        <img src="https://i.pinimg.com/1200x/cf/66/41/cf66419a7e4b493a95e7ad67f1aee001.jpg" 
+                             alt="Zemarit Mirtnesh" class="audio-thumbnail">
+                        <div class="audio-details">
+                            <h4>ባርከን - Barken</h4>
+                            <p>Zemarit Mirtnesh Tilahun</p>
+                            <p class="audio-description">Ethiopian gospel music that touches the soul</p>
+                        </div>
+                    </div>
+                    <audio id="zemarit-audio" class="audio-player" controls>
+                        <source src="audio/Zemarit Mirtnesh.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <div class="audio-controls">
+                        <button class="audio-btn play-btn" onclick="playSpecificAudio('zemarit-audio')">▶️ Play</button>
+                        <button class="audio-btn pause-btn" onclick="pauseSpecificAudio('zemarit-audio')">⏸️ Pause</button>
+                        <button class="audio-btn stop-btn" onclick="stopSpecificAudio('zemarit-audio')">⏹️ Stop</button>
+                        <button class="audio-btn download-btn" onclick="downloadAudio('Zemarit Mirtnesh.wav', 'Zemarit Mirtnesh - Barken.wav')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="audio-container" id="audio-abel1">
+                    <div class="audio-info">
+                        <img src="https://i.pinimg.com/736x/53/ad/99/53ad990463951abb92dd277bcc33c4be.jpg"
+                             alt="Abel Mekbeb" class="audio-thumbnail">
+                        <div class="audio-details">
+                            <h4>ወረት የሌለው ፍቅር - Weret Yelelew Fikir</h4>
+                            <p>Abel Mekbeb</p>
+                            <p class="audio-description">Love without conditions</p>
+                        </div>
+                    </div>
+                    <audio id="abel1-audio" class="audio-player" controls>
+                        <source src="audio/Abel Mekbeb.wva.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <div class="audio-controls">
+                        <button class="audio-btn play-btn" onclick="playSpecificAudio('abel1-audio')">▶️ Play</button>
+                        <button class="audio-btn pause-btn" onclick="pauseSpecificAudio('abel1-audio')">⏸️ Pause</button>
+                        <button class="audio-btn stop-btn" onclick="stopSpecificAudio('abel1-audio')">⏹️ Stop</button>
+                        <button class="audio-btn download-btn" onclick="downloadAudio('Abel Mekbeb.wva.wav', 'Abel Mekbeb - Weret Yelelew Fikir.wav')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="audio-container" id="audio-sister">
+                    <div class="audio-info">
+                        <img src="https://i.pinimg.com/736x/76/57/c7/7657c780a6a661542efe080c91725d90.jpg" 
+                             alt="Zemarit Sister" class="audio-thumbnail">
+                        <div class="audio-details">
+                            <h4>አማኑኤል - Amanu'el</h4>
+                            <p>Zemarit Sister Hiwoyte Terefe</p>
+                            <p class="audio-description">Praise and worship music</p>
+                        </div>
+                    </div>
+                    <audio id="sister-audio" class="audio-player" controls>
+                        <source src="audio/Zemarit Sister Hiwoyte Terefe.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <div class="audio-controls">
+                        <button class="audio-btn play-btn" onclick="playSpecificAudio('sister-audio')">▶️ Play</button>
+                        <button class="audio-btn pause-btn" onclick="pauseSpecificAudio('sister-audio')">⏸️ Pause</button>
+                        <button class="audio-btn stop-btn" onclick="stopSpecificAudio('sister-audio')">⏹️ Stop</button>
+                        <button class="audio-btn download-btn" onclick="downloadAudio('Zemarit Sister Hiwoyte Terefe.wav', 'Zemarit Sister - Amanuel.wav')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="audio-container" id="audio-abel2">
+                    <div class="audio-info">
+                        <img src="https://i.pinimg.com/736x/ad/d1/a6/add1a6e9f1078d4c0268a2b0380aef96.jpg"
+                             alt="Abel Mekbeb 2" class="audio-thumbnail">
+                        <div class="audio-details">
+                            <h4>ምን ሊለውጠው ያንተን ውለታ - Min Lilewet Yantene Wuléta</h4>
+                            <p>Abel Mekbeb</p>
+                            <p class="audio-description">Gratitude and thanksgiving song</p>
+                        </div>
+                    </div>
+                    <audio id="abel2-audio" class="audio-player" controls>
+                        <source src="audio/Abel Mekbeb  Min Lilewet  2.wva.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <div class="audio-controls">
+                        <button class="audio-btn play-btn" onclick="playSpecificAudio('abel2-audio')">▶️ Play</button>
+                        <button class="audio-btn pause-btn" onclick="pauseSpecificAudio('abel2-audio')">⏸️ Pause</button>
+                        <button class="audio-btn stop-btn" onclick="stopSpecificAudio('abel2-audio')">⏹️ Stop</button>
+                        <button class="audio-btn download-btn" onclick="downloadAudio('Abel Mekbeb  Min Lilewet  2.wva.wav', 'Abel Mekbeb - Min Lilewet.wav')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                
+                <ul class="favorite-list">
+                    <li class="favorite-item-with-image" onclick="showAudio('zemarit')" data-audio="zemarit">
+                        <img src="https://i.pinimg.com/1200x/cf/66/41/cf66419a7e4b493a95e7ad67f1aee001.jpg"
+                             alt="Zemarit Mirtnesh" class="favorite-item-image">
+                        <span>Zemarit Mirtnesh Tilahun</span> (ባርከን - Barken)
+                        <div class="play-indicator">♪</div>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showAudio('abel1')" data-audio="abel1">
+                        <img src="https://i.pinimg.com/736x/53/ad/99/53ad990463951abb92dd277bcc33c4be.jpg"
+                             alt="Abel Mekbeb" class="favorite-item-image">
+                        <span>Abel Mekbeb</span> (ወረት የሌለው ፍቅር - Weret Yelelew Fikir)
+                        <div class="play-indicator">♪</div>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showAudio('sister')" data-audio="sister">
+                        <img src="https://i.pinimg.com/736x/76/57/c7/7657c780a6a661542efe080c91725d90.jpg" 
+                             alt="Zemarit Sister" class="favorite-item-image">
+                        <span>Zemarit Sister Hiwoyte Terefe</span> (አማኑኤል - Amanu'el)
+                        <div class="play-indicator">♪</div>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showAudio('abel2')" data-audio="abel2">
+                        <img src="https://i.pinimg.com/736x/ad/d1/a6/add1a6e9f1078d4c0268a2b0380aef96.jpg"
+                             alt="Abel Mekbeb 2" class="favorite-item-image">
+                        <span>Abel Mekbeb</span> (ምን ሊለውጠው ያንተን ውለታ - Min Lilewet)
+                        <div class="play-indicator">♪</div>
+                    </li>
+                </ul>
+                
+                <div class="favorite-item-highlight">
+                    <h4>Current Obsession: Abel Mekbeb (ወረት የሌለው ፍቅር)</h4>
+                    <p>It's About the Heart, Not Perfection. The story teaches that what matters most is the sincerity of your offering, not its size or grandeur.</p>
+                </div>
+            </div>
+            
+            <!-- FOOD -->
+            <div class="favorite-category">
+                <div class="category-header">
+                    <div class="category-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Food</h3>
+                </div>
+                
+                <img src="https://i.pinimg.com/736x/90/7b/4c/907b4cc30a142f4ca01b4b0bad710d52.jpg"
+                     alt="Food" class="category-main-image"
+                     onclick="showImage(this.src, 'Food Collection')">
+                
+                <ul class="favorite-list">
+                    <li class="favorite-item-with-image" onclick="showImage('https://i.pinimg.com/736x/50/87/0b/50870b77b0ab6ed969a9a43b2d4ddfbc.jpg', 'Chocolate Cake')">
+                        <img src="https://i.pinimg.com/736x/50/87/0b/50870b77b0ab6ed969a9a43b2d4ddfbc.jpg" 
+                             alt="Chocolate cake" class="favorite-item-image">
+                        <span>Cake</span> (Especially chocolate)
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showImage('https://i.pinimg.com/1200x/28/cd/25/28cd2597b38d566d6bcf4789aa8d2237.jpg', 'Lasagna')">
+                        <img src="https://i.pinimg.com/1200x/28/cd/25/28cd2597b38d566d6bcf4789aa8d2237.jpg"
+                             alt="Lasagna" class="favorite-item-image">
+                        <span>Lasagna</span>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showImage('https://i.pinimg.com/1200x/cf/fa/f8/cffaf8b2961ef6a74d78e1143252e3a5.jpg', 'Ketfo')">
+                        <img src="https://i.pinimg.com/1200x/cf/fa/f8/cffaf8b2961ef6a74d78e1143252e3a5.jpg"
+                             alt="Kitfo" class="favorite-item-image">
+                        <span>Ketfo</span>
+                    </li>
+                    <li class="favorite-item-with-image" onclick="showImage('https://i.pinimg.com/1200x/66/69/aa/6669aa09bc7baabaf050f80c86416806.jpg', 'Noodles')">
+                        <img src="https://i.pinimg.com/1200x/66/69/aa/6669aa09bc7baabaf050f80c86416806.jpg"
+                             alt="Noodles" class="favorite-item-image">
+                        <span>Noodles</span>
+                    </li>
+                </ul>
+                
+                <div class="favorite-item-highlight">
+                    <h4>Cooking Passion: Lasagna</h4>
+                    <p>It is a structural and flavorful food that balances moist pasta, hearty sauce, and creamy cheese into a cohesive, celebratory whole.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2024 bemnetaregahgen. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

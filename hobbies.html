@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Hobbies</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Photo Gallery Slider -->
+    <div id="photoGallery" class="photo-gallery-slider">
+        <div class="slider-container">
+            <span class="slider-close" onclick="closeGallery()">&times;</span>
+            
+            <div class="slider-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">2</span>
+            </div>
+            
+            <!-- Main Slider with 2 pictures side by side -->
+            <div class="double-slider" id="doubleSlider">
+                <div class="slider-wrapper">
+                    <div class="slider-slide active" id="slide1">
+                        <img src="https://i.pinimg.com/736x/8b/a0/f6/8ba0f633828588902626ea0cd337c71f.jpg" 
+                             alt="Photography 1" class="slider-image">
+                        <div class="image-info">
+                            <h4>Street Photography</h4>
+                            <p>Urban life captured through the lens</p>
+                        </div>
+                    </div>
+                    <div class="slider-slide" id="slide2">
+                        <img src="https://i.pinimg.com/736x/2d/06/28/2d06286ee64ba13fd8fe44cf9d333b20.jpg" 
+                             alt="Photography 2" class="slider-image">
+                        <div class="image-info">
+                            <h4>Portrait Photography</h4>
+                            <p>Capturing emotions and expressions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="slider-controls">
+                <button class="slider-btn prev-btn" onclick="prevSlide()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn next-btn" onclick="nextSlide()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Dots Indicator -->
+            <div class="dots-container">
+                <span class="dot active" onclick="goToSlide(0)"></span>
+                <span class="dot" onclick="goToSlide(1)"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-crown logo-icon"></i>
+                MyPortfolio
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-user"></i> About Me</a></li>
+                <li><a href="favorites.html"><i class="fas fa-star"></i> Favorites</a></li>
+                <li><a href="hobbies.html" class="active"><i class="fas fa-camera"></i> Hobbies</a></li>
+                <li><a href="feedback.html"><i class="fas fa-comment"></i> Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="section-card">
+            <h1 class="section-title">My Hobbies & Interests</h1>
+            <p style="margin-bottom: 2rem; color: #5a4d3d; font-size: 1.1rem;">
+                When I'm not coding or designing, you can find me exploring these creative outlets and activities.
+            </p>
+        </div>
+        
+        <div class="hobbies-container">
+            <!-- Photography Card -->
+            <div class="hobby-card" onclick="openGallery()">
+                <img src="https://i.pinimg.com/736x/8b/a0/f6/8ba0f633828588902626ea0cd337c71f.jpg" 
+                     alt="Photography" class="hobby-img">
+                <div class="hobby-content">
+                    <h3>Photography <i class="fas fa-images" style="color: #a87b4c; margin-left: 10px;"></i></h3>
+                    <p>Capturing moments and telling stories through the lens. I especially enjoy street photography and landscape shots during golden hour.</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="hobby-tag">Street Photography</span>
+                        <span class="hobby-tag">Landscape</span>
+                        <span class="hobby-tag">Portrait</span>
+                    </div>
+                    <button class="view-gallery-btn">
+                        <i class="fas fa-camera"></i> View Photo Gallery
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Music Card -->
+            <div class="hobby-card">
+                <img src="https://i.pinimg.com/736x/2d/06/28/2d06286ee64ba13fd8fe44cf9d333b20.jpg"
+                     alt="Music Production" class="hobby-img">
+                <div class="hobby-content">
+                    <h3>Ethiopian Liturgical Music</h3>
+                    <p>The traditional liturgical music of the Ethiopian Orthodox Tewahedo Church, especially the Begena's role in it, provides a powerful avenue for meditation and calm.</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="hobby-tag">Liturgical Chants</span>
+                        <span class="hobby-tag">Begena Music</span>
+                        <span class="hobby-tag">Spiritual</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reading Card -->
+            <div class="hobby-card">
+                <img src="https://i.pinimg.com/1200x/ba/5e/b2/ba5eb2e7915eb2c915f10f5a2a05a685.jpg"
+                     alt="Reading" class="hobby-img">
+                <div class="hobby-content">
+                    <h3>Reading & Learning</h3>
+                    <p>Exploring new ideas through books, articles, and online courses. I have a particular interest in psychology, technology, and philosophy.</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="hobby-tag">Non-fiction</span>
+                        <span class="hobby-tag">Sci-fi</span>
+                        <span class="hobby-tag">Biographies</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 bemnetaregahgen. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
